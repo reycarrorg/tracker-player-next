@@ -8,6 +8,17 @@ The repository intentionally contains no captured workbook, real song rows, medi
 
 Version 1.5.0 adds stable easiest-source-first fallback for rows with multiple attached links, worksheet and era labels on transfer batches, per-era downloaded counts, exact worksheet-era artwork identities, a single scrolling source browser, always-visible source details, colored metadata tags, and a neutral treatment for rows without media. Source fallback stays within the URLs attached to the row and does not import browser cookies or credentials. Private builds may inject an attributed schema-2 artwork manifest with one distinct asset for every exact worksheet and era pair; this public repository does not include those third-party images.
 
+## Development checkpoint — 2026-12-25
+
+The public 1.5.0 source baseline remains distinct from local development candidates. Two newly tracked fixes have focused synthetic evidence:
+
+- [#5 — normalize equivalent release-year metadata](https://github.com/reycarrorg/tracker-player-next/issues/5): 7/7 isolated tests passed on the local candidate; contradictory years remain uncertain.
+- [#4 — exact artwork identity with JSON serialization variations](https://github.com/reycarrorg/tracker-player-next/issues/4): all five new focused fixtures passed; 15/16 full artwork checks passed, with the existing symlink test blocked by Windows privileges.
+
+[PR #3 — authenticated download coordinator](https://github.com/reycarrorg/tracker-player-next/pull/3) remains separately under review. The local fixes are not merged into this source or distributed as a new app. Full macOS tests, compilation, public-data-boundary checks and the documented redistribution/license gate remain prerequisites for a release.
+
+[Issues](https://github.com/reycarrorg/tracker-player-next/issues) · [Pull requests](https://github.com/reycarrorg/tracker-player-next/pulls)
+
 ## Build and test
 
 Requirements: macOS 14 or later, Xcode command-line tools, Python 3.9 or later, and Mutagen 1.47.0 installed in an isolated environment.
