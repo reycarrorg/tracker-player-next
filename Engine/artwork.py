@@ -9,6 +9,16 @@ import re
 from pathlib import Path
 
 
+def _unique_members(pairs):
+    """Reject repeated keys before JSON decoding can silently drop a value."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate artwork manifest key.')
+        result[key] = value
+    return result
+
+
 class ArtworkCatalog:
     def __init__(self, directory, groups=None):
         self.directory = Path(directory)
@@ -19,7 +29,7 @@ class ArtworkCatalog:
             if groups is not None:
                 raise ValueError('Bundled era artwork is missing. Reinstall the complete app.')
             return
-        data = json.loads(manifest.read_text(encoding='utf-8'))
+        data = json.loads(manifest.read_text(encoding='utf-8'), object_pairs_hook=_unique_members)
         if data.get('schema') != 2:
             raise ValueError('Unsupported artwork manifest.')
         self.assets = data['assets']
