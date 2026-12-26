@@ -78,18 +78,31 @@ def destination(folder, row, extension, checksum):
     raise MetadataError('Conflicting files occupy all deterministic destinations. Existing files preserved.')
 
 
+def _release_year(fields):
+    """Keep a year only if every supplied date is valid and agrees."""
+    years = set()
+    for key in ('Release Date', 'Year', 'Release Year'):
+        value = str(fields.get(key) or '').strip()
+        if value in ('', '-', 'N/A', '?'):
+            continue
+        for fmt in ('%Y', '%Y-%m-%d', '%b %d, %Y', '%B %d, %Y'):
+            try:
+                parsed = datetime.datetime.strptime(value, fmt)
+            except ValueError:
+                continue
+            years.add(f'{parsed.year:04d}')
+            break
+        else:
+            return ''
+    return years.pop() if len(years) == 1 else ''
+
+
 def metadata(row):
     fields = row.get('fields', {})
     def one(*keys):
         values = {str(fields[k]).strip() for k in keys if fields.get(k) and str(fields[k]).strip() not in ('—', 'N/A', '?')}
         return next(iter(values)) if len(values) == 1 else ''
-    date = one('Release Date', 'Year', 'Release Year')
-    year = ''
-    if re.fullmatch(r'\d{4}', date): year = date
-    else:
-        for fmt in ('%Y-%m-%d', '%b %d, %Y', '%B %d, %Y'):
-            try: year = str(datetime.datetime.strptime(date, fmt).year); break
-            except ValueError: pass
+    year = _release_year(fields)
     bpm = one('BPM', 'Tempo')
     if not re.fullmatch(r'\d+(?:\.\d+)?', bpm) or not 0 < float(bpm or 0) <= 999: bpm = ''
     notes = []
