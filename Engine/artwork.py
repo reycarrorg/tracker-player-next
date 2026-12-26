@@ -19,11 +19,10 @@ class ArtworkCatalog:
             if groups is not None:
                 raise ValueError('Bundled era artwork is missing. Reinstall the complete app.')
             return
-        data = json.loads(manifest.read_text())
+        data = json.loads(manifest.read_text(encoding='utf-8'))
         if data.get('schema') != 2:
             raise ValueError('Unsupported artwork manifest.')
         self.assets = data['assets']
-        self.groups = data['groups']
         for key, asset in self.assets.items():
             if not re.fullmatch(r'bundle-[a-f0-9]{24}', key):
                 raise ValueError('Invalid bundled artwork identity.')
@@ -37,11 +36,16 @@ class ArtworkCatalog:
             if len(payload) != asset['bytes'] or hashlib.sha256(payload).hexdigest() != asset['sha256']:
                 raise ValueError('Bundled artwork checksum mismatch.')
         assigned=[]
-        for group, selection in self.groups.items():
+        for group, selection in data['groups'].items():
             try:identity=json.loads(group)
             except (TypeError,ValueError):raise ValueError('Invalid worksheet-era artwork identity.')
             if not isinstance(identity,list) or len(identity)!=2 or not all(isinstance(x,str) and x for x in identity):
                 raise ValueError('Invalid worksheet-era artwork identity.')
+            # Compare the two exact strings, independent of JSON spelling.
+            canonical = self.key(*identity)
+            if canonical in self.groups:
+                raise ValueError('Duplicate worksheet-era artwork identity.')
+            self.groups[canonical] = selection
             if selection['assetId'] not in self.assets or not selection['sourceUrl'] or not selection['caption']:
                 raise ValueError('Incomplete era artwork attribution.')
             if selection.get('exportEligible') is not False:
