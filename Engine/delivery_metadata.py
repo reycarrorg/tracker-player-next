@@ -83,7 +83,7 @@ def _release_year(fields):
     years = set()
     for key in ('Release Date', 'Year', 'Release Year'):
         value = str(fields.get(key) or '').strip()
-        if value in ('', '-', 'N/A', '?'):
+        if value in ('', '-', '—', 'N/A', '?'):
             continue
         for fmt in ('%Y', '%Y-%m-%d', '%b %d, %Y', '%B %d, %Y'):
             try:

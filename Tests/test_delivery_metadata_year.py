@@ -33,6 +33,7 @@ class YearTests(unittest.TestCase):
         self.assertEqual(self.year("?", "N/A", "-"), "")
         self.assertEqual(self.year("N/A", 2024), "2024")
         self.assertEqual(self.year("   ", 2024), "2024")
+        self.assertEqual(self.year("\u2014", 2024), "2024")
 
     def test_leading_zero_years(self):
         self.assertEqual(self.year("0007-01-01", "0007"), "0007")
