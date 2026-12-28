@@ -10,7 +10,7 @@ Version 1.5.0 adds stable easiest-source-first fallback for rows with multiple a
 
 ## Build and test
 
-Requirements: macOS 14 or later, Xcode command-line tools, Python 3.9 or later, and Mutagen 1.47.0 installed in an isolated environment.
+Use an Apple silicon Mac running macOS 14 or later with Xcode command-line tools, Python 3.9 or later, and Mutagen 1.47.0 in an isolated environment.
 
 ```sh
 python3 -m venv .venv
@@ -19,7 +19,7 @@ python3 -m venv .venv
 ./Scripts/compile.sh
 ```
 
-The compile script creates only an unsigned native executable under `Build/`. It does not assemble or publish an app bundle. The current runtime depends on Mutagen, whose GPL-2.0-or-later terms create an unresolved combined-binary redistribution question with PolyForm Noncommercial. No GitHub Release should be created until that boundary is replaced or reviewed and cleared.
+The compile script writes an unsigned `arm64` executable to `Build/TrackerPlayer`. It does not assemble or publish an app bundle. The current runtime depends on Mutagen, whose GPL-2.0-or-later terms create an unresolved combined-binary redistribution question with PolyForm Noncommercial. No GitHub Release should be created until that boundary is replaced or reviewed and cleared.
 
 ## Security and untrusted data
 
