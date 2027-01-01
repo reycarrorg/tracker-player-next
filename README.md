@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="docs/branding/concepts/a.png" width="112" height="112" alt="Tracker Player Next · Row to play">
   <h1>Tracker Player Next</h1>
   <p><strong>Trace a song from its workbook row to the local file that plays.</strong></p>
   <p>macOS 14+ · SwiftUI and Python · Source available</p>
