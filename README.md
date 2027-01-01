@@ -1,4 +1,26 @@
-# Tracker Player Next
+<div align="center">
+  <h1>Tracker Player Next</h1>
+  <p><strong>Trace a song from its workbook row to the local file that plays.</strong></p>
+  <p>macOS 14+ · SwiftUI and Python · Source available</p>
+  <p><a href="#quick-start">Quick start</a> · <a href="#source-map">Source map</a> · <a href="#build-and-test">Build and test</a> · <a href="#security-and-untrusted-data">Security and untrusted data</a></p>
+</div>
+
+## Quick start
+
+Start with the [build and test commands](#build-and-test) on a Mac. Run the tests before compiling. The public checkout includes synthetic cases and produces an unsigned executable. You do not need to supply a personal workbook to inspect how rows are handled.
+
+## Source map
+
+| Follow a song through… | Start here | Check |
+| --- | --- | --- |
+| Row identity | [Song row tests](Tests/test_song_rows.py) | Versions with similar titles retain their own provenance. |
+| Artwork | [Artwork tests](Tests/test_artwork.py) | The worksheet and era identify the intended image. |
+| Local delivery | [Delivery tests](Tests/test_delivery.py) | A source stays associated with its row. |
+| Interface | [Navigation](App/Navigation.swift) and [source indicators](Tests/SourceIndicatorChecks.swift) | The visible source matches the selected entry. |
+
+For a playback rehearsal in a prepared development build, use two synthetic rows with similar titles. Seek in the first, pause, quit and reopen. Check which row is selected and whether audio starts unexpectedly. Keep that Mac result separate from the automated source checks.
+
+## About the project
 
 Tracker Player Next is a local-first macOS app for browsing a captured music-tracker workbook, preserving row-level provenance, playing verified local media, and managing bounded downloads. Its SwiftUI interface and Python engine communicate through JSON lines over local pipes; it runs no local server and has no telemetry.
 
